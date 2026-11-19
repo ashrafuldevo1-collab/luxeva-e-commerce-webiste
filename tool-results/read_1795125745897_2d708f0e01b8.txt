@@ -1,0 +1,726 @@
+     1→// ─────────────────────────────────────────────────────────────
+     2→// LUXEVA — Checkout view (/checkout)
+     3→// 01 Shipping details · 02 Shipping method · 03 Payment · 04 Promo
+     4→// ─────────────────────────────────────────────────────────────
+     5→"use client";
+     6→
+     7→import { useEffect, useMemo, useRef, useState } from "react";
+     8→import { motion } from "framer-motion";
+     9→import {
+    10→  Banknote,
+    11→  CreditCard,
+    12→  Landmark,
+    13→  Lock,
+    14→  Smartphone,
+    15→  ShoppingBag,
+    16→  X,
+    17→} from "lucide-react";
+    18→import { toast } from "sonner";
+    19→import { useAuth, useCart, useLangValue, useSettings, useT } from "@/lib/stores";
+    20→import { api, ApiError } from "@/lib/api-client";
+    21→import { Link, navigate } from "@/components/router";
+    22→import { LuxImage } from "@/components/shared/lux-image";
+    23→import { EmptyState, Spinner } from "@/components/shared/ui-lux";
+    24→import { cn, formatPrice, parseJson } from "@/lib/format";
+    25→import type { OrderDTO, PaymentMethod } from "@/lib/types";
+    26→import { Input } from "@/components/ui/input";
+    27→import { Label } from "@/components/ui/label";
+    28→import { Textarea } from "@/components/ui/textarea";
+    29→
+    30→const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+    31→const COUPON_KEY = "luxeva-coupon";
+    32→
+    33→interface AppliedCoupon {
+    34→  code: string;
+    35→  discount: number;
+    36→}
+    37→
+    38→const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    39→const PHONE_RE = /^(\+?880|0)?1[3-9]\d{8}$/;
+    40→
+    41→// ─── Small building blocks ───
+    42→
+    43→function SectionNum({ n, title }: { n: string; title: string }) {
+    44→  return (
+    45→    <div className="flex items-baseline gap-4">
+    46→      <span className="price-num font-display text-2xl leading-none text-gold">{n}</span>
+    47→      <h2 className="text-[11px] font-medium tracking-luxe uppercase">{title}</h2>
+    48→    </div>
+    49→  );
+    50→}
+    51→
+    52→function Field({
+    53→  label,
+    54→  htmlFor,
+    55→  error,
+    56→  children,
+    57→  className,
+    58→}: {
+    59→  label: string;
+    60→  htmlFor: string;
+    61→  error?: string;
+    62→  children: React.ReactNode;
+    63→  className?: string;
+    64→}) {
+    65→  return (
+    66→    <div className={className}>
+    67→      <Label
+    68→        htmlFor={htmlFor}
+    69→        className="text-[11px] font-medium tracking-luxe uppercase text-muted-foreground"
+    70→      >
+    71→        {label}
+    72→      </Label>
+    73→      <div className="mt-2">{children}</div>
+    74→      {error && <p className="mt-1.5 text-[11px] text-destructive">{error}</p>}
+    75→    </div>
+    76→  );
+    77→}
+    78→
+    79→function RadioCard({
+    80→  selected,
+    81→  onSelect,
+    82→  icon,
+    83→  title,
+    84→  desc,
+    85→  price,
+    86→  note,
+    87→}: {
+    88→  selected: boolean;
+    89→  onSelect: () => void;
+    90→  icon?: React.ReactNode;
+    91→  title: string;
+    92→  desc?: string;
+    93→  price?: string;
+    94→  note?: string;
+    95→}) {
+    96→  return (
+    97→    <button
+    98→      type="button"
+    99→      role="radio"
+   100→      aria-checked={selected}
+   101→      onClick={onSelect}
+   102→      className={cn(
+   103→        "flex w-full cursor-pointer gap-3.5 border p-4 text-left transition-colors",
+   104→        selected ? "border-gold bg-gold/5" : "border-border hover:border-gold/60"
+   105→      )}
+   106→    >
+   107→      <span
+   108→        aria-hidden
+   109→        className={cn(
+   110→          "mt-1 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border",
+   111→          selected ? "border-gold" : "border-foreground/40"
+   112→        )}
+   113→      >
+   114→        {selected && <span className="h-2 w-2 rounded-full bg-gold" />}
+   115→      </span>
+   116→      <span className="min-w-0 flex-1">
+   117→        <span className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+   118→          <span className="flex items-center gap-2.5 text-sm font-medium">
+   119→            {icon}
+   120→            {title}
+   121→          </span>
+   122→          {price && <span className="price-num text-sm">{price}</span>}
+   123→        </span>
+   124→        {desc && <span className="mt-1 block text-[12px] leading-relaxed text-muted-foreground">{desc}</span>}
+   125→        {note && <span className="mt-1 block text-[11px] italic text-muted-foreground/80">{note}</span>}
+   126→      </span>
+   127→    </button>
+   128→  );
+   129→}
+   130→
+   131→// ─── Main view ───
+   132→
+   133→export default function CheckoutView() {
+   134→  const cart = useCart((s) => s.cart);
+   135→  const loading = useCart((s) => s.loading);
+   136→  const initialized = useCart((s) => s.initialized);
+   137→  const refresh = useCart((s) => s.refresh);
+   138→  const customer = useAuth((s) => s.customer);
+   139→  const setOpenAuth = useAuth((s) => s.setOpenAuth);
+   140→  const t = useT();
+   141→  const lang = useLangValue();
+   142→  const settings = useSettings((s) => s.settings);
+   143→
+   144→  const { shippingCfg, taxRate, payCfg } = useMemo(() => {
+   145→    const shipFallback = { standard: 120, express: 350, freeThreshold: 50000, noteEn: "", noteBn: "" };
+   146→    const ship = { ...shipFallback, ...(settings?.["shop.shipping"] as Partial<typeof shipFallback> | undefined) };
+   147→    const tax = (settings?.["shop.tax"] as { rate?: number } | undefined) ?? { rate: 5 };
+   148→    const payFallback = {
+   149→      codEnabled: true,
+   150→      onlineEnabled: true,
+   151→      bkashNumber: "",
+   152→      bankInfo: "",
+   153→      instructionsEn: "",
+   154→      instructionsBn: "",
+   155→    };
+   156→    const pay = { ...payFallback, ...(settings?.["payment.config"] as Partial<typeof payFallback> | undefined) };
+   157→    return { shippingCfg: ship, taxRate: tax.rate ?? 5, payCfg: pay };
+   158→  }, [settings]);
+   159→
+   160→  const [form, setForm] = useState({
+   161→    fullName: "",
+   162→    email: "",
+   163→    phone: "",
+   164→    addressLine: "",
+   165→    city: "",
+   166→    postalCode: "",
+   167→    notes: "",
+   168→  });
+   169→  const [errors, setErrors] = useState<Record<string, string>>({});
+   170→  const [shipMethod, setShipMethod] = useState<"STANDARD" | "EXPRESS">("STANDARD");
+   171→  const [payMethod, setPayMethod] = useState<PaymentMethod>("COD");
+   172→  const [transactionId, setTransactionId] = useState("");
+   173→  const [senderNumber, setSenderNumber] = useState("");
+   174→  const [promoInput, setPromoInput] = useState("");
+   175→  const [applying, setApplying] = useState(false);
+   176→  const [coupon, setCoupon] = useState<AppliedCoupon | null>(null);
+   177→  const [placing, setPlacing] = useState(false);
+   178→  const placedRef = useRef(false);
+   179→  const prefilledRef = useRef(false);
+   180→
+   181→  // Load coupon from bag session
+   182→  useEffect(() => {
+   183→    setCoupon(parseJson<AppliedCoupon | null>(sessionStorage.getItem(COUPON_KEY), null));
+   184→  }, []);
+   185→
+   186→  // Prefill from account (once)
+   187→  useEffect(() => {
+   188→    if (prefilledRef.current || !customer) return;
+   189→    prefilledRef.current = true;
+   190→    const addr = customer.addresses?.find((a) => a.isDefault) ?? customer.addresses?.[0];
+   191→    setForm((f) => ({
+   192→      ...f,
+   193→      fullName: f.fullName || customer.name || "",
+   194→      email: f.email || customer.email || "",
+   195→      phone: f.phone || customer.phone || "",
+   196→      addressLine: f.addressLine || addr?.addressLine || "",
+   197→      city: f.city || addr?.city || "",
+   198→      postalCode: f.postalCode || addr?.postalCode || "",
+   199→    }));
+   200→  }, [customer]);
+   201→
+   202→  const availableMethods = useMemo<PaymentMethod[]>(() => {
+   203→    const list: PaymentMethod[] = [];
+   204→    if (payCfg.codEnabled) list.push("COD");
+   205→    if (payCfg.onlineEnabled) list.push("ONLINE_BKASH", "ONLINE_SSLCOMMERZ", "BANK_TRANSFER");
+   206→    return list;
+   207→  }, [payCfg]);
+   208→
+   209→  useEffect(() => {
+   210→    if (availableMethods.length > 0 && !availableMethods.includes(payMethod)) {
+   211→      setPayMethod(availableMethods[0]);
+   212→    }
+   213→  }, [availableMethods, payMethod]);
+   214→
+   215→  const subtotal = cart?.subtotal ?? 0;
+   216→  const discount = coupon?.discount ?? 0;
+   217→  const shippingBase = shipMethod === "EXPRESS" ? shippingCfg.express : shippingCfg.standard;
+   218→  const freeShipping = subtotal - discount >= shippingCfg.freeThreshold;
+   219→  const shippingCost = freeShipping ? 0 : shippingBase;
+   220→  const tax = Math.round(((subtotal - discount) * taxRate) / 100);
+   221→  const total = Math.max(0, subtotal - discount + shippingCost + tax);
+   222→
+   223→  const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+   224→    setForm((f) => ({ ...f, [k]: e.target.value }));
+   225→
+   226→  const validate = (): boolean => {
+   227→    const e: Record<string, string> = {};
+   228→    if (form.fullName.trim().length < 2) e.fullName = t("required_field");
+   229→    if (!EMAIL_RE.test(form.email.trim())) e.email = t("invalid_email");
+   230→    if (!PHONE_RE.test(form.phone.trim())) e.phone = t("invalid_phone");
+   231→    if (form.addressLine.trim().length < 6) e.addressLine = t("required_field");
+   232→    if (form.city.trim().length < 2) e.city = t("required_field");
+   233→    if (payMethod === "ONLINE_BKASH") {
+   234→      if (!transactionId.trim()) e.transactionId = t("required_field");
+   235→      if (senderNumber.trim() && !PHONE_RE.test(senderNumber.trim())) e.senderNumber = t("invalid_phone");
+   236→    }
+   237→    setErrors(e);
+   238→    return Object.keys(e).length === 0;
+   239→  };
+   240→
+   241→  const applyCoupon = async () => {
+   242→    const code = promoInput.trim();
+   243→    if (!code || applying) return;
+   244→    setApplying(true);
+   245→    try {
+   246→      const res = await api<{ valid: boolean; code?: string; discount?: number }>(
+   247→        "/api/coupons/validate",
+   248→        { method: "POST", body: { code, subtotal } }
+   249→      );
+   250→      if (res.valid && res.code && typeof res.discount === "number") {
+   251→        const c = { code: res.code, discount: res.discount };
+   252→        sessionStorage.setItem(COUPON_KEY, JSON.stringify(c));
+   253→        setCoupon(c);
+   254→        setPromoInput("");
+   255→        toast.success(t("coupon_applied"), { description: res.code });
+   256→      } else {
+   257→        toast.error(t("coupon_invalid"));
+   258→      }
+   259→    } catch (err) {
+   260→      toast.error(err instanceof ApiError ? err.message : t("coupon_invalid"));
+   261→    } finally {
+   262→      setApplying(false);
+   263→    }
+   264→  };
+   265→
+   266→  const removeCoupon = () => {
+   267→    sessionStorage.removeItem(COUPON_KEY);
+   268→    setCoupon(null);
+   269→  };
+   270→
+   271→  const placeOrder = async () => {
+   272→    if (!cart || placing) return;
+   273→    if (!validate()) {
+   274→      toast.error(t("required_field"));
+   275→      return;
+   276→    }
+   277→    setPlacing(true);
+   278→    try {
+   279→      const res = await api<{ order: OrderDTO }>("/api/checkout", {
+   280→        method: "POST",
+   281→        body: {
+   282→          fullName: form.fullName.trim(),
+   283→          email: form.email.trim(),
+   284→          phone: form.phone.trim(),
+   285→          addressLine: form.addressLine.trim(),
+   286→          city: form.city.trim(),
+   287→          postalCode: form.postalCode.trim() || undefined,
+   288→          notes: form.notes.trim() || undefined,
+   289→          couponCode: coupon?.code || undefined,
+   290→          paymentMethod: payMethod,
+   291→          shippingMethod: shipMethod,
+   292→          transactionId: payMethod === "ONLINE_BKASH" ? transactionId.trim() || undefined : undefined,
+   293→          senderNumber:
+   294→            payMethod === "ONLINE_BKASH" && senderNumber.trim() ? senderNumber.trim() : undefined,
+   295→        },
+   296→      });
+   297→      const order = res.order;
+   298→      placedRef.current = true;
+   299→      try {
+   300→        sessionStorage.setItem("luxeva_last_order", JSON.stringify(order));
+   301→        sessionStorage.removeItem(COUPON_KEY);
+   302→      } catch {
+   303→        // storage unavailable — continue
+   304→      }
+   305→      await refresh();
+   306→      navigate(`/order-confirmation/${order.orderNumber}`);
+   307→    } catch (err) {
+   308→      const msg = err instanceof ApiError ? err.message : t("error_generic");
+   309→      toast.error(msg);
+   310→      if (/stock/i.test(msg)) {
+   311→        await refresh();
+   312→        toast(t("cart_changed"));
+   313→      }
+   314→    } finally {
+   315→      setPlacing(false);
+   316→    }
+   317→  };
+   318→
+   319→  // ── Guards ──
+   320→  if (!initialized || (loading && !cart)) {
+   321→    return (
+   322→      <div className="py-32">
+   323→        <Spinner />
+   324→      </div>
+   325→    );
+   326→  }
+   327→
+   328→  if (!cart || cart.items.length === 0) {
+   329→    if (placedRef.current) {
+   330→      return (
+   331→        <div className="py-32">
+   332→          <Spinner />
+   333→        </div>
+   334→      );
+   335→    }
+   336→    return (
+   337→      <div className="mx-auto w-full max-w-[1440px] px-5 md:px-10">
+   338→        <EmptyState
+   339→          icon={<ShoppingBag className="h-10 w-10" aria-hidden />}
+   340→          title={t("cart_empty")}
+   341→          hint={t("cart_empty_hint")}
+   342→          action={
+   343→            <Link
+   344→              to="/shop"
+   345→              className="mt-2 bg-primary px-8 py-3.5 text-[11px] font-medium tracking-luxe uppercase text-primary-foreground transition-opacity hover:opacity-90"
+   346→            >
+   347→              {t("continue_shopping")}
+   348→            </Link>
+   349→          }
+   350→        />
+   351→      </div>
+   352→    );
+   353→  }
+   354→
+   355→  const payLabel = (m: PaymentMethod) =>
+   356→    m === "COD" ? t("cod") : m === "ONLINE_BKASH" ? t("bkash") : m === "ONLINE_SSLCOMMERZ" ? t("sslcommerz") : t("bank");
+   357→
+   358→  return (
+   359→    <div className="mx-auto w-full max-w-[1440px] px-5 md:px-10">
+   360→      <motion.header
+   361→        initial={{ opacity: 0, y: 24 }}
+   362→        whileInView={{ opacity: 1, y: 0 }}
+   363→        viewport={{ once: true }}
+   364→        transition={{ duration: 0.8, ease: EASE }}
+   365→        className="pt-16 pb-12 text-center md:pt-20"
+   366→      >
+   367→        <p className="text-[11px] font-medium tracking-luxe-wide uppercase text-gold">
+   368→          {lang === "bn" ? "নিশ্চিত করুন ও সম্পন্ন করুন" : "Review & Complete"}
+   369→        </p>
+   370→        <h1 className="mt-4 font-display text-5xl leading-tight md:text-6xl">{t("checkout")}</h1>
+   371→      </motion.header>
+   372→
+   373→      <div className="grid gap-14 pb-24 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-16">
+   374→        {/* ── LEFT: form sections ── */}
+   375→        <div className="min-w-0">
+   376→          {/* 01 shipping details */}
+   377→          <section className="border-b border-border pb-12">
+   378→            <SectionNum n="01" title={t("shipping_details")} />
+   379→            <div className="mt-7 grid grid-cols-1 gap-x-6 gap-y-5 md:grid-cols-2">
+   380→              <Field label={t("full_name")} htmlFor="co-name" error={errors.fullName}>
+   381→                <Input
+   382→                  id="co-name"
+   383→                  value={form.fullName}
+   384→                  onChange={set("fullName")}
+   385→                  autoComplete="name"
+   386→                  className="h-11 rounded-none border-border bg-transparent"
+   387→                />
+   388→              </Field>
+   389→              <Field label={t("email")} htmlFor="co-email" error={errors.email}>
+   390→                <Input
+   391→                  id="co-email"
+   392→                  type="email"
+   393→                  value={form.email}
+   394→                  onChange={set("email")}
+   395→                  autoComplete="email"
+   396→                  className="h-11 rounded-none border-border bg-transparent"
+   397→                />
+   398→              </Field>
+   399→              <Field label={t("phone")} htmlFor="co-phone" error={errors.phone}>
+   400→                <Input
+   401→                  id="co-phone"
+   402→                  type="tel"
+   403→                  inputMode="tel"
+   404→                  value={form.phone}
+   405→                  onChange={set("phone")}
+   406→                  autoComplete="tel"
+   407→                  placeholder="01XXXXXXXXX"
+   408→                  className="h-11 rounded-none border-border bg-transparent"
+   409→                />
+   410→              </Field>
+   411→              <Field label={t("city")} htmlFor="co-city" error={errors.city}>
+   412→                <Input
+   413→                  id="co-city"
+   414→                  value={form.city}
+   415→                  onChange={set("city")}
+   416→                  autoComplete="address-level2"
+   417→                  className="h-11 rounded-none border-border bg-transparent"
+   418→                />
+   419→              </Field>
+   420→              <Field label={t("address")} htmlFor="co-address" error={errors.addressLine} className="md:col-span-2">
+   421→                <Input
+   422→                  id="co-address"
+   423→                  value={form.addressLine}
+   424→                  onChange={set("addressLine")}
+   425→                  autoComplete="street-address"
+   426→                  className="h-11 rounded-none border-border bg-transparent"
+   427→                />
+   428→              </Field>
+   429→              <Field label={`${t("postal_code")} (${t("optional")})`} htmlFor="co-postal">
+   430→                <Input
+   431→                  id="co-postal"
+   432→                  value={form.postalCode}
+   433→                  onChange={set("postalCode")}
+   434→                  autoComplete="postal-code"
+   435→                  className="h-11 rounded-none border-border bg-transparent"
+   436→                />
+   437→              </Field>
+   438→              <Field label={`${t("order_notes")} (${t("optional")})`} htmlFor="co-notes" className="md:col-span-2">
+   439→                <Textarea
+   440→                  id="co-notes"
+   441→                  value={form.notes}
+   442→                  onChange={set("notes")}
+   443→                  rows={3}
+   444→                  placeholder={t("order_notes_ph")}
+   445→                  className="rounded-none border-border bg-transparent"
+   446→                />
+   447→              </Field>
+   448→            </div>
+   449→          </section>
+   450→
+   451→          {/* 02 shipping method */}
+   452→          <section className="border-b border-border py-12">
+   453→            <SectionNum n="02" title={t("shipping_method")} />
+   454→            <div className="mt-7 grid gap-3" role="radiogroup" aria-label={t("shipping_method")}>
+   455→              <RadioCard
+   456→                selected={shipMethod === "STANDARD"}
+   457→                onSelect={() => setShipMethod("STANDARD")}
+   458→                title={t("standard_shipping")}
+   459→                price={freeShipping ? t("free") : formatPrice(shippingCfg.standard, lang)}
+   460→                desc={
+   461→                  (lang === "bn" ? shippingCfg.noteBn : shippingCfg.noteEn) ||
+   462→                  (lang === "bn" ? "৩–৫ কর্মদিবস" : "3–5 business days")
+   463→                }
+   464→              />
+   465→              <RadioCard
+   466→                selected={shipMethod === "EXPRESS"}
+   467→                onSelect={() => setShipMethod("EXPRESS")}
+   468→                title={t("express_shipping")}
+   469→                price={freeShipping ? t("free") : formatPrice(shippingCfg.express, lang)}
+   470→                desc={lang === "bn" ? "২৪–৪৮ ঘণ্টা" : "24–48 hours"}
+   471→              />
+   472→            </div>
+   473→            {freeShipping && (
+   474→              <p className="mt-4 inline-flex items-center gap-2 border border-gold/40 bg-gold/5 px-3.5 py-2 text-[11px] font-medium tracking-luxe uppercase text-gold-deep dark:text-gold">
+   475→                {t("free")} — {t("free_shipping_note")} {formatPrice(shippingCfg.freeThreshold, lang)}
+   476→              </p>
+   477→            )}
+   478→          </section>
+   479→
+   480→          {/* 03 payment method */}
+   481→          <section className="border-b border-border py-12">
+   482→            <SectionNum n="03" title={t("payment_method")} />
+   483→            <div className="mt-7 grid gap-3" role="radiogroup" aria-label={t("payment_method")}>
+   484→              {availableMethods.includes("COD") && (
+   485→                <RadioCard
+   486→                  selected={payMethod === "COD"}
+   487→                  onSelect={() => setPayMethod("COD")}
+   488→                  icon={<Banknote className="h-4 w-4 text-gold" aria-hidden />}
+   489→                  title={t("cod")}
+   490→                  desc={t("cod_desc")}
+   491→                />
+   492→              )}
+   493→              {availableMethods.includes("ONLINE_BKASH") && (
+   494→                <RadioCard
+   495→                  selected={payMethod === "ONLINE_BKASH"}
+   496→                  onSelect={() => setPayMethod("ONLINE_BKASH")}
+   497→                  icon={<Smartphone className="h-4 w-4 text-gold" aria-hidden />}
+   498→                  title={t("bkash")}
+   499→                  desc={t("bkash_desc")}
+   500→                />
+   501→              )}
+   502→              {availableMethods.includes("ONLINE_SSLCOMMERZ") && (
+   503→                <RadioCard
+   504→                  selected={payMethod === "ONLINE_SSLCOMMERZ"}
+   505→                  onSelect={() => setPayMethod("ONLINE_SSLCOMMERZ")}
+   506→                  icon={<CreditCard className="h-4 w-4 text-gold" aria-hidden />}
+   507→                  title={t("sslcommerz")}
+   508→                  desc={t("sslcommerz_desc")}
+   509→                />
+   510→              )}
+   511→              {availableMethods.includes("BANK_TRANSFER") && (
+   512→                <RadioCard
+   513→                  selected={payMethod === "BANK_TRANSFER"}
+   514→                  onSelect={() => setPayMethod("BANK_TRANSFER")}
+   515→                  icon={<Landmark className="h-4 w-4 text-gold" aria-hidden />}
+   516→                  title={t("bank")}
+   517→                  desc={t("bank_desc")}
+   518→                />
+   519→              )}
+   520→            </div>
+   521→
+   522→            {payMethod === "ONLINE_BKASH" && (
+   523→              <div className="mt-6 space-y-5 border border-gold/40 bg-gold/5 p-5">
+   524→                <p className="text-[11px] font-medium tracking-luxe uppercase text-gold-deep dark:text-gold">
+   525→                  {t("payment_instructions")}
+   526→                </p>
+   527→                <p className="text-sm leading-relaxed text-muted-foreground">
+   528→                  {lang === "bn" ? payCfg.instructionsBn : payCfg.instructionsEn}
+   529→                </p>
+   530→                {payCfg.bkashNumber && (
+   531→                  <div className="flex flex-wrap items-center gap-3">
+   532→                    <span className="text-[11px] tracking-luxe uppercase text-muted-foreground">
+   533→                      {t("bkash")}
+   534→                    </span>
+   535→                    <span className="price-num border border-gold/50 bg-background px-3.5 py-1.5 text-[13px]">
+   536→                      {payCfg.bkashNumber}
+   537→                    </span>
+   538→                  </div>
+   539→                )}
+   540→                <div className="grid grid-cols-1 gap-x-6 gap-y-5 md:grid-cols-2">
+   541→                  <Field label={t("transaction_id")} htmlFor="co-txn" error={errors.transactionId}>
+   542→                    <Input
+   543→                      id="co-txn"
+   544→                      value={transactionId}
+   545→                      onChange={(e) => setTransactionId(e.target.value)}
+   546→                      className="h-11 rounded-none border-border bg-transparent"
+   547→                    />
+   548→                  </Field>
+   549→                  <Field
+   550→                    label={`${t("sender_number")} (${t("optional")})`}
+   551→                    htmlFor="co-sender"
+   552→                    error={errors.senderNumber}
+   553→                  >
+   554→                    <Input
+   555→                      id="co-sender"
+   556→                      type="tel"
+   557→                      value={senderNumber}
+   558→                      onChange={(e) => setSenderNumber(e.target.value)}
+   559→                      className="h-11 rounded-none border-border bg-transparent"
+   560→                    />
+   561→                  </Field>
+   562→                </div>
+   563→              </div>
+   564→            )}
+   565→
+   566→            {payMethod === "ONLINE_SSLCOMMERZ" && (
+   567→              <p className="mt-5 border border-border bg-muted/40 p-4 text-sm leading-relaxed text-muted-foreground">
+   568→                {lang === "bn"
+   569→                  ? "অর্ডার নিশ্চিত হওয়ার পর এসএসএলকমার্জ গেটওয়ের মাধ্যমে পেমেন্ট সম্পন্ন হবে (integration-ready)।"
+   570→                  : "After order confirmation, payment is completed through the SSLCommerz gateway (integration-ready)."}
+   571→              </p>
+   572→            )}
+   573→
+   574→            {payMethod === "BANK_TRANSFER" && (
+   575→              <p className="mt-5 border border-border bg-muted/40 p-4 text-sm leading-relaxed text-muted-foreground">
+   576→                {payCfg.bankInfo ||
+   577→                  (lang === "bn"
+   578→                    ? "অর্ডার নিশ্চিত হওয়ার পর ইমেইলে ব্যাংক অ্যাকাউন্টের তথ্য পাঠানো হবে।"
+   579→                    : "Bank account details will be shared in your confirmation email.")}
+   580→              </p>
+   581→            )}
+   582→          </section>
+   583→
+   584→          {/* 04 promo */}
+   585→          <section className="pt-12">
+   586→            <SectionNum n="04" title={t("coupon_code")} />
+   587→            <div className="mt-6 flex max-w-md gap-2">
+   588→              <Input
+   589→                id="co-promo"
+   590→                value={promoInput}
+   591→                onChange={(e) => setPromoInput(e.target.value)}
+   592→                onKeyDown={(e) => {
+   593→                  if (e.key === "Enter") applyCoupon();
+   594→                }}
+   595→                placeholder={lang === "bn" ? "কোড লিখুন" : "Enter code"}
+   596→                className="h-11 rounded-none border-border bg-transparent uppercase tracking-wider"
+   597→              />
+   598→              <button
+   599→                type="button"
+   600→                onClick={applyCoupon}
+   601→                disabled={applying || !promoInput.trim()}
+   602→                className="h-11 shrink-0 border border-foreground/40 px-6 text-[11px] font-medium tracking-luxe uppercase transition-colors hover:border-gold hover:text-gold disabled:opacity-40"
+   603→              >
+   604→                {applying ? t("loading") : t("apply")}
+   605→              </button>
+   606→            </div>
+   607→            {coupon && (
+   608→              <div className="mt-3 flex max-w-md items-center justify-between border border-gold/40 bg-gold/5 px-3.5 py-2.5 text-[11px] tracking-luxe uppercase">
+   609→                <span className="text-gold-deep dark:text-gold">{coupon.code}</span>
+   610→                <span className="price-num text-gold">−{formatPrice(coupon.discount, lang)}</span>
+   611→                <button
+   612→                  type="button"
+   613→                  onClick={removeCoupon}
+   614→                  aria-label={t("remove")}
+   615→                  className="text-muted-foreground transition-colors hover:text-destructive"
+   616→                >
+   617→                  <X className="h-3.5 w-3.5" aria-hidden />
+   618→                </button>
+   619→              </div>
+   620→            )}
+   621→          </section>
+   622→        </div>
+   623→
+   624→        {/* ── RIGHT: summary ── */}
+   625→        <aside className="lg:sticky lg:top-24 lg:self-start">
+   626→          <div className="border border-border p-7">
+   627→            <h2 className="font-display text-2xl">{t("order_summary")}</h2>
+   628→
+   629→            <ul className="mt-6 space-y-5">
+   630→              {cart.items.map((line) => {
+   631→                const name = lang === "bn" ? line.product.nameBn : line.product.nameEn;
+   632→                return (
+   633→                  <li key={line.id} className="flex gap-4">
+   634→                    <LuxImage
+   635→                      src={line.product.images[0]?.url ?? ""}
+   636→                      alt={name}
+   637→                      wrapperClassName="aspect-[3/4] w-16 shrink-0"
+   638→                    />
+   639→                    <div className="min-w-0 flex-1">
+   640→                      <p className="truncate font-display text-base leading-snug">{name}</p>
+   641→                      <p className="mt-1 text-[11px] tracking-luxe uppercase text-muted-foreground">
+   642→                        {line.size} &middot; {line.color} &middot; {t("qty")} {line.qty}
+   643→                      </p>
+   644→                    </div>
+   645→                    <p className="price-num shrink-0 text-sm">{formatPrice(line.lineTotal, lang)}</p>
+   646→                  </li>
+   647→                );
+   648→              })}
+   649→            </ul>
+   650→
+   651→            <div className="mt-7 space-y-3 border-t border-border pt-5 text-sm">
+   652→              <div className="flex items-baseline justify-between gap-4">
+   653→                <span className="text-[11px] tracking-luxe uppercase text-muted-foreground">
+   654→                  {t("subtotal")}
+   655→                </span>
+   656→                <span className="price-num">{formatPrice(subtotal, lang)}</span>
+   657→              </div>
+   658→              {discount > 0 && (
+   659→                <div className="flex items-baseline justify-between gap-4">
+   660→                  <span className="text-[11px] tracking-luxe uppercase text-muted-foreground">
+   661→                    {t("discount")}
+   662→                  </span>
+   663→                  <span className="price-num text-gold">−{formatPrice(discount, lang)}</span>
+   664→                </div>
+   665→              )}
+   666→              <div className="flex items-baseline justify-between gap-4">
+   667→                <span className="text-[11px] tracking-luxe uppercase text-muted-foreground">
+   668→                  {t("shipping")} · {shipMethod === "EXPRESS" ? t("express_shipping") : t("standard_shipping")}
+   669→                </span>
+   670→                <span className={cn("price-num", shippingCost === 0 && "text-gold")}>
+   671→                  {shippingCost === 0 ? t("free") : formatPrice(shippingCost, lang)}
+   672→                </span>
+   673→              </div>
+   674→              <div className="flex items-baseline justify-between gap-4">
+   675→                <span className="text-[11px] tracking-luxe uppercase text-muted-foreground">
+   676→                  {t("tax")} ({taxRate}%)
+   677→                </span>
+   678→                <span className="price-num">{formatPrice(tax, lang)}</span>
+   679→              </div>
+   680→              <div className="flex items-baseline justify-between gap-4 border-t border-border pt-4">
+   681→                <span className="text-[11px] font-medium tracking-luxe uppercase">{t("total")}</span>
+   682→                <span className="price-num font-display text-2xl">{formatPrice(total, lang)}</span>
+   683→              </div>
+   684→            </div>
+   685→
+   686→            <p className="mt-4 text-[11px] text-muted-foreground">{t("guest_checkout_note")}</p>
+   687→            {!customer && (
+   688→              <button
+   689→                type="button"
+   690→                onClick={() => setOpenAuth("login")}
+   691→                className="mt-2 text-[11px] tracking-luxe uppercase text-muted-foreground underline underline-offset-4 transition-colors hover:text-gold"
+   692→              >
+   693→                {t("login_to_checkout")}
+   694→              </button>
+   695→            )}
+   696→
+   697→            <button
+   698→              type="button"
+   699→              onClick={placeOrder}
+   700→              disabled={placing}
+   701→              className="mt-7 flex w-full items-center justify-center gap-3 bg-gold px-8 py-4 text-[11px] font-medium tracking-luxe uppercase text-white transition-colors hover:bg-gold-deep disabled:cursor-not-allowed disabled:opacity-60"
+   702→            >
+   703→              {placing ? (
+   704→                <>
+   705→                  <span
+   706→                    className="h-3.5 w-3.5 animate-spin rounded-full border border-white/40 border-t-white"
+   707→                    aria-hidden
+   708→                  />
+   709→                  {t("placing_order")}
+   710→                </>
+   711→              ) : (
+   712→                t("place_order")
+   713→              )}
+   714→            </button>
+   715→
+   716→            <p className="mt-4 flex items-center justify-center gap-2 text-[11px] text-muted-foreground">
+   717→              <Lock className="h-3.5 w-3.5 text-gold" aria-hidden />
+   718→              {t("secure_checkout")}
+   719→            </p>
+   720→          </div>
+   721→        </aside>
+   722→      </div>
+   723→    </div>
+   724→  );
+   725→}
+   726→

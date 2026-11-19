@@ -1,0 +1,958 @@
+{
+ "accessories": [
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/7bc1f72c3c88.png",
+   "w": 1122,
+   "h": 1402
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/ab98a0c298ea.jpg",
+   "w": 1000,
+   "h": 1000
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/a0b1d75bbff8.jpg",
+   "w": 1080,
+   "h": 1350
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/76f579e36114.jpg",
+   "w": 1200,
+   "h": 1500
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/8c8e216f7bb1.jpeg",
+   "w": 1600,
+   "h": 1600
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/d8f425c2cdd2.jpg",
+   "w": 980,
+   "h": 1000
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/68d7eefccd52.png",
+   "w": 1086,
+   "h": 1448
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/849210089c53.jpg",
+   "w": 896,
+   "h": 1200
+  }
+ ],
+ "bags": [
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/9d2a80adaa98.jpg",
+   "w": 896,
+   "h": 896
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/a82ed00f5982.jpg",
+   "w": 896,
+   "h": 896
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/0187fcb0c0bf.png",
+   "w": 1619,
+   "h": 971
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/9ab1bd6cb43c.jpg",
+   "w": 2048,
+   "h": 1024
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/0a6602520b12.jpg",
+   "w": 2048,
+   "h": 2048
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/cd3485ffdf77.jpg",
+   "w": 2048,
+   "h": 2048
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/37ac20234e43.jpg",
+   "w": 800,
+   "h": 1067
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/19328fcc7a37.jpg",
+   "w": 880,
+   "h": 1168
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/6b5ba864ee64.jpg",
+   "w": 1024,
+   "h": 1024
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/8927e3ad6346.png",
+   "w": 1107,
+   "h": 1107
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/719e78d41386.jpg",
+   "w": 3200,
+   "h": 2000
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/55525053792d.jpg",
+   "w": 767,
+   "h": 1073
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/01e93fe3708e.jpg",
+   "w": 3840,
+   "h": 5066
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/1c39a0393a18.jpg",
+   "w": 800,
+   "h": 1112
+  }
+ ],
+ "boutique": [
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/5813bc85a7ee.jpg",
+   "w": 736,
+   "h": 1104
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/c7b73fb2bf44.jpg",
+   "w": 1920,
+   "h": 1280
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/de8db370ee73.jpg",
+   "w": 1174,
+   "h": 881
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/f492e347774b.jpg",
+   "w": 3840,
+   "h": 2881
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/e8c29becdb75.jpg",
+   "w": 1600,
+   "h": 987
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/00c645575b18.jpg",
+   "w": 2560,
+   "h": 1707
+  }
+ ],
+ "handbag_model": [
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/f439f0cea8dd.jpg",
+   "w": 1300,
+   "h": 870
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/7e0883187b52.jpg",
+   "w": 828,
+   "h": 1087
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b953a4d45f27.jpg",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/32e70c686958.jpg",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/783fc1c572cd.jpg",
+   "w": 2000,
+   "h": 2000
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/31c64ebe6f40.jpg",
+   "w": 866,
+   "h": 1390
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/22a78f652828.jpg",
+   "w": 900,
+   "h": 900
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/dcf277dd606c.jpg",
+   "w": 2000,
+   "h": 2000
+  }
+ ],
+ "hero": [
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/ea1bd3fa22f2.jpg",
+   "w": 1280,
+   "h": 720
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/1b9c2cde35a2.webp",
+   "w": 1200,
+   "h": 675
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/3c256d790891.jpg",
+   "w": 2664,
+   "h": 1998
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/5b10345f3b3a.jpg",
+   "w": 1200,
+   "h": 1799
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/0771fd222f32.jpg",
+   "w": 2560,
+   "h": 2395
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/ad1dfa4c6cc0.jpg",
+   "w": 1000,
+   "h": 1000
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/c6bd9bf081fd.png",
+   "w": 1672,
+   "h": 941
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/aa657fb83c00.jpg",
+   "w": 2000,
+   "h": 2500
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/0556996e617a.jpg",
+   "w": 2560,
+   "h": 3840
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/6826c9932cfc.jpg",
+   "w": 1080,
+   "h": 1350
+  }
+ ],
+ "jewelry": [
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/074399581f7b.jpg",
+   "w": 1600,
+   "h": 840
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/9b22d912855d.jpg",
+   "w": 2048,
+   "h": 1024
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/460d8a74833f.jpg",
+   "w": 1400,
+   "h": 1750
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/c27673c6150d.jpg",
+   "w": 980,
+   "h": 1291
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/7d7cae1f9745.png",
+   "w": 1400,
+   "h": 1750
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/6fb12c33af87.jpg",
+   "w": 1200,
+   "h": 1200
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/3c8fa92ae0b0.png",
+   "w": 1254,
+   "h": 1254
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/a3e14f52afff.jpg",
+   "w": 2000,
+   "h": 1125
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/e5923d499ade.png",
+   "w": 3200,
+   "h": 1200
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/cbe52dd9a75f.png",
+   "w": 1654,
+   "h": 798
+  }
+ ],
+ "lifestyle": [
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/25ab2c158ed3.jpg",
+   "w": 736,
+   "h": 1308
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/1e57d529ab4f.jpg",
+   "w": 4000,
+   "h": 2250
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/ccd149f79300.jpg",
+   "w": 1200,
+   "h": 675
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/587b7ba1fe09.jpg",
+   "w": 4000,
+   "h": 6000
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/1949f482052c.jpg",
+   "w": 1640,
+   "h": 923
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/377276a441ef.jpg",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/00de4f45216a.png",
+   "w": 1536,
+   "h": 862
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/063e2b5aad0e.jpg",
+   "w": 2067,
+   "h": 3100
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/334c64b0383e.jpg",
+   "w": 2400,
+   "h": 3600
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/507d25e29e9f.jpg",
+   "w": 1024,
+   "h": 1536
+  }
+ ],
+ "lookbook": [
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/db8a7ca06270.jpg",
+   "w": 2000,
+   "h": 1334
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/5fc1fad2d103.jpg",
+   "w": 800,
+   "h": 1200
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/693f1d2f10e7.jpg",
+   "w": 2700,
+   "h": 2025
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/7c00d5b1dc4b.jpg",
+   "w": 736,
+   "h": 1104
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/e6acb6d022ad.jpg",
+   "w": 736,
+   "h": 1308
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/e434df74d3ed.jpg",
+   "w": 800,
+   "h": 1000
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/5cacba599812.jpg",
+   "w": 1504,
+   "h": 2245
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/bbc9e6468cbf.jpg",
+   "w": 3240,
+   "h": 2160
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/24a32e09c63d.jpg",
+   "w": 1060,
+   "h": 795
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/3028c6e140a2.jpg",
+   "w": 1333,
+   "h": 2000
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/4ab80041df08.jpg",
+   "w": 1184,
+   "h": 1600
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/568e9fc01635.jpg",
+   "w": 1411,
+   "h": 1411
+  }
+ ],
+ "men_style": [
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/04c5df7f5f8e.jpg",
+   "w": 736,
+   "h": 1595
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/a556a93a3b07.jpg",
+   "w": 2560,
+   "h": 1829
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/0dc0afe73d96.jpg",
+   "w": 2560,
+   "h": 3840
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/f2fa75de4c51.jpg",
+   "w": 800,
+   "h": 1000
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/d9e050569194.jpg",
+   "w": 736,
+   "h": 1106
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/64dcc29a62ba.jpg",
+   "w": 1024,
+   "h": 1024
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/f1b30876f7d6.jpg",
+   "w": 1000,
+   "h": 1000
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/7b53b7761b68.jpeg",
+   "w": 780,
+   "h": 1170
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/88866c2c1c3d.jpg",
+   "w": 2000,
+   "h": 3034
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/2a2ac20909c3.jpg",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/ee4b6a3d0d4d.jpg",
+   "w": 2000,
+   "h": 3034
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/2951aa02f9fd.jpg",
+   "w": 800,
+   "h": 1067
+  }
+ ],
+ "men_suit": [
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/059a4e54b2d2.jpg",
+   "w": 2560,
+   "h": 3593
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/15b3a0c1e194.jpg",
+   "w": 1500,
+   "h": 1000
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/eaee5039f255.jpg",
+   "w": 736,
+   "h": 1104
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/4bd193928a0d.jpg",
+   "w": 736,
+   "h": 1104
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/dbc6141da878.jpg",
+   "w": 2560,
+   "h": 1440
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/6aeb9304584c.jpg",
+   "w": 1620,
+   "h": 1080
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/0dc0afe73d96.jpg",
+   "w": 2560,
+   "h": 3840
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/3bb10a950906.jpg",
+   "w": 750,
+   "h": 1100
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/7c959fb6cbec.jpg",
+   "w": 2060,
+   "h": 1033
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/5619efd465c0.jpg",
+   "w": 1280,
+   "h": 720
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/80f2b8b12598.jpg",
+   "w": 1820,
+   "h": 1214
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/d7c67a345b8f.jpg",
+   "w": 2142,
+   "h": 1205
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/8df8d34d457e.jpg",
+   "w": 3712,
+   "h": 4608
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/58f3c7bd194d.jpg",
+   "w": 2330,
+   "h": 3497
+  }
+ ],
+ "perfume": [
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/d08cd571c3be.jpeg",
+   "w": 6000,
+   "h": 4000
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/204f2c253657.jpeg",
+   "w": 1150,
+   "h": 750
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/3e8a9015d048.jpg",
+   "w": 735,
+   "h": 1105
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/cf9f5e7dca89.jpg",
+   "w": 768,
+   "h": 1376
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/4c6e63881470.jpg",
+   "w": 1024,
+   "h": 1024
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/84d4957e7798.jpg",
+   "w": 1120,
+   "h": 1118
+  }
+ ],
+ "shoes_heels": [
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/6c25010d3769.jpg",
+   "w": 1200,
+   "h": 1200
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/c0fc179c3242.jpg",
+   "w": 1800,
+   "h": 1048
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/e1eff62ab1e0.jpg",
+   "w": 2400,
+   "h": 3000
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b56486d9d2c8.jpg",
+   "w": 2000,
+   "h": 3000
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/d792b896699b.jpeg",
+   "w": 1800,
+   "h": 1289
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/9abac361ded6.png",
+   "w": 2000,
+   "h": 1000
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/de8012e104f9.jpg",
+   "w": 2000,
+   "h": 3000
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/c471f8d438a0.jpg",
+   "w": 2000,
+   "h": 1333
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/28591828de16.jpg",
+   "w": 800,
+   "h": 1000
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/56a371198cd1.jpg",
+   "w": 2560,
+   "h": 1055
+  }
+ ],
+ "shoes_men": [
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/c18cac940779.jpg",
+   "w": 744,
+   "h": 1115
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/915811de956d.jpg",
+   "w": 1601,
+   "h": 1601
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/24373f335692.png",
+   "w": 1254,
+   "h": 1254
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/875b0b94569d.jpg",
+   "w": 4048,
+   "h": 2698
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/f6b8a595c507.jpg",
+   "w": 1200,
+   "h": 900
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/272031700d8e.jpg",
+   "w": 2000,
+   "h": 2000
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/21c93101583e.jpg",
+   "w": 1600,
+   "h": 800
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/44c029dc0fcd.jpg",
+   "w": 2637,
+   "h": 3000
+  }
+ ],
+ "sunglasses": [
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/03c1b66841aa.jpeg",
+   "w": 1200,
+   "h": 900
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/7a3834cce6e9.jpg",
+   "w": 1125,
+   "h": 849
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/a307418b8493.jpg",
+   "w": 1000,
+   "h": 1000
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/43cf75214e02.jpg",
+   "w": 800,
+   "h": 1202
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/ddb02bc669c7.png",
+   "w": 2880,
+   "h": 958
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b344edb512e7.png",
+   "w": 1248,
+   "h": 832
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/2a807554671b.jpg",
+   "w": 2880,
+   "h": 1500
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/ead713b911fa.png",
+   "w": 1920,
+   "h": 960
+  }
+ ],
+ "watches": [
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/529a3d949b84.jpg",
+   "w": 2048,
+   "h": 1365
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/ac2193994f52.jpg",
+   "w": 1000,
+   "h": 1000
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/0fcaea4e1161.jpeg",
+   "w": 3163,
+   "h": 4745
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/d2e63e698baa.webp",
+   "w": 1400,
+   "h": 1050
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/51a2aae42b7a.jpg",
+   "w": 1200,
+   "h": 1600
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/d0e69dbc35de.jpg",
+   "w": 1000,
+   "h": 1000
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/2d5306ecf82d.jpg",
+   "w": 3000,
+   "h": 2002
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/765be02947b9.webp",
+   "w": 2400,
+   "h": 1350
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/1416b874845f.jpeg",
+   "w": 1200,
+   "h": 675
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b118806c9630.jpg",
+   "w": 3568,
+   "h": 4460
+  }
+ ],
+ "women_campaign": [
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/8da26f86e181.jpg",
+   "w": 798,
+   "h": 1200
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/f33db74e7a8f.jpg",
+   "w": 1200,
+   "h": 800
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/8ddd2bd58736.jpg",
+   "w": 1600,
+   "h": 2400
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/55067dc1ab91.jpg",
+   "w": 1200,
+   "h": 800
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/390188ff8c34.jpg",
+   "w": 1200,
+   "h": 2000
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/4087709b6593.jpg",
+   "w": 1074,
+   "h": 1600
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/8bf3cb9209be.jpg",
+   "w": 1584,
+   "h": 1188
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/d700cb9ff4b8.jpg",
+   "w": 980,
+   "h": 1469
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/2dd013af434c.jpg",
+   "w": 1024,
+   "h": 1536
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/42698d98f869.png",
+   "w": 1920,
+   "h": 640
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/a3f37fdec3bc.jpg",
+   "w": 1664,
+   "h": 2496
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b9dfc5cc10cd.jpg",
+   "w": 1080,
+   "h": 1349
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/4445f8b4591f.jpg",
+   "w": 890,
+   "h": 1200
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/621539d61b87.jpg",
+   "w": 1707,
+   "h": 2560
+  }
+ ],
+ "women_dress": [
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/61c5b1e93b9a.jpg",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/bc63745985df.jpg",
+   "w": 1732,
+   "h": 2598
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/3662b2dc755d.jpg",
+   "w": 1440,
+   "h": 1080
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/2caf55bcef63.jpg",
+   "w": 1200,
+   "h": 675
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/ff07b46e9718.jpg",
+   "w": 2000,
+   "h": 1126
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/dee4687a4891.jpg",
+   "w": 1200,
+   "h": 1800
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/d3371b0b45e9.jpg",
+   "w": 1416,
+   "h": 1890
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/96f482ede6d6.jpg",
+   "w": 800,
+   "h": 1000
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/6059791b27d3.jpg",
+   "w": 1538,
+   "h": 1080
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/45d8dfad0704.jpg",
+   "w": 1080,
+   "h": 1080
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/00df3e4122ed.jpg",
+   "w": 1540,
+   "h": 944
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/87886871a747.jpg",
+   "w": 900,
+   "h": 1200
+  }
+ ],
+ "women_style": [
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/6fe39eb398da.jpg",
+   "w": 980,
+   "h": 1226
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/59279957e2ba.jpg",
+   "w": 3991,
+   "h": 5986
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/5d18d09f22c3.jpg",
+   "w": 1320,
+   "h": 1980
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/0f6eae2a857b.jpg",
+   "w": 1120,
+   "h": 1113
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/5d5455c60a49.jpg",
+   "w": 980,
+   "h": 1470
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/800569aae5d1.jpg",
+   "w": 1090,
+   "h": 1635
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/d71a9ae2b93e.jpg",
+   "w": 1090,
+   "h": 1635
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/553a7ded41dd.png",
+   "w": 1260,
+   "h": 1890
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/e4dc0ce14b46.png",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/d94d7c189737.jpg",
+   "w": 1200,
+   "h": 900
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/f80d37691d71.jpg",
+   "w": 1366,
+   "h": 2048
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/caef329ec994.jpg",
+   "w": 1920,
+   "h": 1080
+  }
+ ]
+}

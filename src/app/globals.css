@@ -1,0 +1,323 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans-stack);
+  --font-mono: var(--font-mono-stack);
+  --font-display: var(--font-display-stack);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-gold-deep: var(--gold-deep);
+  --color-ivory: var(--ivory);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* ─── LUXEVA — Light (Ivory) ─── */
+:root {
+  --radius: 0.25rem;
+  --font-sans-stack: "Jost", "Hind Siliguri", ui-sans-serif, system-ui, sans-serif;
+  --font-display-stack: "Cormorant Garamond", "Noto Serif Bengali", Georgia, serif;
+  --font-mono-stack: "Jost", ui-monospace, monospace;
+  --background: #fbf8f2;
+  --foreground: #16130e;
+  --card: #ffffff;
+  --card-foreground: #16130e;
+  --popover: #ffffff;
+  --popover-foreground: #16130e;
+  --primary: #16130e;
+  --primary-foreground: #fbf8f2;
+  --secondary: #f1ebe0;
+  --secondary-foreground: #16130e;
+  --muted: #f1ebe0;
+  --muted-foreground: #6e675b;
+  --accent: #f1ebe0;
+  --accent-foreground: #16130e;
+  --destructive: #b3261e;
+  --border: #e4ddcf;
+  --input: #e4ddcf;
+  --ring: #a98a4e;
+  --gold: #a98a4e;
+  --gold-soft: #c9ab6f;
+  --gold-deep: #8a6d33;
+  --ivory: #fbf8f2;
+  --chart-1: #a98a4e;
+  --chart-2: #16130e;
+  --chart-3: #6e675b;
+  --chart-4: #c9ab6f;
+  --chart-5: #8a6d33;
+  --sidebar: #fbf8f2;
+  --sidebar-foreground: #16130e;
+  --sidebar-primary: #16130e;
+  --sidebar-primary-foreground: #fbf8f2;
+  --sidebar-accent: #f1ebe0;
+  --sidebar-accent-foreground: #16130e;
+  --sidebar-border: #e4ddcf;
+  --sidebar-ring: #a98a4e;
+}
+
+/* ─── LUXEVA — Dark (Deep Black + Gold) ─── */
+.dark {
+  --background: #0b0a08;
+  --foreground: #f2ede2;
+  --card: #161310;
+  --card-foreground: #f2ede2;
+  --popover: #161310;
+  --popover-foreground: #f2ede2;
+  --primary: #c9a96e;
+  --primary-foreground: #0b0a08;
+  --secondary: #1e1a14;
+  --secondary-foreground: #f2ede2;
+  --muted: #1e1a14;
+  --muted-foreground: #a69d8c;
+  --accent: #1e1a14;
+  --accent-foreground: #f2ede2;
+  --destructive: #e2574c;
+  --border: #2a251d;
+  --input: #2a251d;
+  --ring: #c9a96e;
+  --gold: #c9a96e;
+  --gold-soft: #ddc292;
+  --gold-deep: #a98a4e;
+  --ivory: #fbf8f2;
+  --chart-1: #c9a96e;
+  --chart-2: #f2ede2;
+  --chart-3: #a69d8c;
+  --chart-4: #ddc292;
+  --chart-5: #a98a4e;
+  --sidebar: #0b0a08;
+  --sidebar-foreground: #f2ede2;
+  --sidebar-primary: #c9a96e;
+  --sidebar-primary-foreground: #0b0a08;
+  --sidebar-accent: #1e1a14;
+  --sidebar-accent-foreground: #f2ede2;
+  --sidebar-border: #2a251d;
+  --sidebar-ring: #c9a96e;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans-stack);
+    font-feature-settings: "liga" 1, "kern" 1;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--gold);
+    color: #fff;
+  }
+
+  /* ── Bangla typography: switch families, relax tracking ── */
+  html[lang="bn"] body {
+    font-family: "Hind Siliguri", "Jost", sans-serif;
+  }
+  html[lang="bn"] .font-display,
+  html[lang="bn"] h1.font-display,
+  html[lang="bn"] h2.font-display {
+    font-family: "Noto Serif Bengali", "Cormorant Garamond", serif;
+    letter-spacing: 0.01em;
+  }
+  html[lang="bn"] .tracking-luxe,
+  html[lang="bn"] .tracking-luxe-wide {
+    letter-spacing: 0.02em !important;
+  }
+  html[lang="bn"] .uppercase-bn-safe {
+    text-transform: none;
+  }
+
+  /* ── Refined scrollbars ── */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--gold) 45%, transparent);
+    border-radius: 8px;
+    border: 3px solid var(--background);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--gold);
+  }
+  .lux-scroll::-webkit-scrollbar {
+    height: 5px;
+  }
+}
+
+@layer utilities {
+  /* Editorial letterspacing */
+  .tracking-luxe {
+    letter-spacing: 0.22em;
+  }
+  .tracking-luxe-wide {
+    letter-spacing: 0.42em;
+  }
+
+  /* Elegant link underline sweep */
+  .link-sweep {
+    position: relative;
+  }
+  .link-sweep::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    height: 1px;
+    width: 100%;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .link-sweep:hover::after,
+  .link-sweep[data-active="true"]::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  /* Cinematic image treatment */
+  .img-cinema {
+    transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1), filter 1.2s ease;
+  }
+  .group:hover .img-cinema {
+    transform: scale(1.06);
+  }
+  .img-fade {
+    animation: imgFadeIn 0.9s ease forwards;
+  }
+  @keyframes imgFadeIn {
+    from {
+      opacity: 0;
+      filter: saturate(0.7);
+    }
+    to {
+      opacity: 1;
+      filter: saturate(1);
+    }
+  }
+
+  /* Slow editorial Ken Burns for hero imagery */
+  .kenburns {
+    animation: kenburns 14s cubic-bezier(0.22, 1, 0.36, 1) infinite alternate;
+  }
+  @keyframes kenburns {
+    from {
+      transform: scale(1) translateY(0);
+    }
+    to {
+      transform: scale(1.12) translateY(-2%);
+    }
+  }
+
+  /* Gold hairline divider */
+  .hairline-gold {
+    background: linear-gradient(
+      90deg,
+      transparent,
+      var(--gold) 20%,
+      var(--gold) 80%,
+      transparent
+    );
+    height: 1px;
+  }
+
+  /* Luxury monogram watermark text */
+  .text-outline {
+    -webkit-text-stroke: 1px color-mix(in srgb, var(--foreground) 22%, transparent);
+    color: transparent;
+  }
+
+  /* Hide scrollbars on horizontal rails */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Shimmer for skeletons */
+  .shimmer {
+    background: linear-gradient(
+      100deg,
+      color-mix(in srgb, var(--muted) 88%, transparent) 40%,
+      color-mix(in srgb, var(--gold-soft) 30%, var(--muted)) 50%,
+      color-mix(in srgb, var(--muted) 88%, transparent) 60%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.6s linear infinite;
+  }
+  @keyframes shimmer {
+    to {
+      background-position: -200% 0;
+    }
+  }
+
+  /* Marquee for editorial ticker */
+  .marquee-track {
+    animation: marquee 30s linear infinite;
+  }
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* Vertical text for editorial labels */
+  .writing-vertical {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+  }
+}
+
+/* Luxury number tabular alignment */
+.price-num {
+  font-variant-numeric: tabular-nums;
+}
