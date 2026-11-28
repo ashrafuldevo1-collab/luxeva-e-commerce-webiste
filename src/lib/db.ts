@@ -12,11 +12,19 @@ import path from 'path'
  * Router deployment share one serverless function, so cart, checkout,
  * orders and the admin dashboard stay consistent within an instance.
  *
+ * If DATABASE_URL is not set at all in production, the same /tmp path is
+ * used as a zero-config default, so importing the repository into Vercel
+ * works without any environment variables.
+ *
  * In normal environments (local dev, VPS) DATABASE_URL points elsewhere
  * and this function is a no-op. For durable production persistence,
  * switch the datasource to PostgreSQL (see docs/DEPLOYMENT.md).
  */
 function ensureDatabaseFile(): void {
+  if (!process.env.DATABASE_URL && process.env.NODE_ENV === 'production') {
+    process.env.DATABASE_URL = 'file:/tmp/luxeva.db'
+  }
+
   const url = process.env.DATABASE_URL ?? ''
   if (!url.startsWith('file:')) return
 
@@ -44,7 +52,7 @@ const globalForPrisma = globalThis as unknown as {
 export const db =
   globalForPrisma.prisma ??
   new PrismaClient({
-    log: ['query'],
+    log: process.env.NODE_ENV === 'development' ? ['query'] : [],
   })
 
 if (process.env.NODE_ENV !== 'production') globalForPrisma.prisma = db

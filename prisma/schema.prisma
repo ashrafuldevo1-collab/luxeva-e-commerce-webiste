@@ -13,7 +13,7 @@ generator client {
   // `native` covers local dev; the Linux targets cover Vercel / AWS
   // serverless runtimes (Amazon Linux) where the client is generated
   // during `next build`.
-  binaryTargets   = ["native", "rhel-openssl-1.0.x", "rhel-openssl-3.2"]
+  binaryTargets   = ["native", "rhel-openssl-3.0.x"]
 }
 
 datasource db {
